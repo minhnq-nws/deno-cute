@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+    /* Pixel-perfect rendering */
+    * {
+        image-rendering: pixelated;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: crisp-edges;
+    }
+
+    body {
+        @apply bg-pixel-bg-dark text-pixel-text-light font-terminal;
+    }
+}
+
+@layer utilities {
+
+    /* Pixel art styles */
+    .pixel-border {
+        box-shadow:
+            0 0 0 4px currentColor,
+            0 0 0 8px theme('colors.pixel.border');
+    }
+
+    .pixel-shadow {
+        box-shadow: 8px 8px 0 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .pixel-button {
+        @apply px-6 py-3 font-pixel text-xs uppercase transition-all duration-150;
+        @apply border-4 border-current cursor-pointer;
+        box-shadow:
+            4px 4px 0 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .pixel-button:hover {
+        transform: translate(2px, 2px);
+        box-shadow:
+            2px 2px 0 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .pixel-button:active {
+        transform: translate(4px, 4px);
+        box-shadow: none;
+    }
+
+    /* Sprite animations - respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+
+        .animate-sprite-idle,
+        .animate-sprite-run,
+        .animate-float,
+        .animate-bounce-slow {
+            animation: none !important;
+        }
+    }
+
+    /* Override animation for proper sprite display */
+    .animate-sprite-idle {
+        animation: sprite-idle-anim 1s steps(4) infinite;
+    }
+
+    .animate-sprite-run {
+        animation: sprite-run-anim 0.6s steps(6) infinite;
+    }
+
+    @keyframes sprite-idle-anim {
+        from {
+            background-position: 0 0;
+        }
+
+        to {
+            background-position: -96px 0;
+        }
+    }
+
+    @keyframes sprite-run-anim {
+        from {
+            background-position: 0 0;
+        }
+
+        to {
+            background-position: -144px 0;
+        }
+    }
+}
