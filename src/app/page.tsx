@@ -4,10 +4,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import DenoSprite from '@/components/DenoSprite';
 
+type AnimationType = 'idle' | 'run';
+
 export default function Home() {
     const [showTitle, setShowTitle] = useState(true);
     const [showCharacters, setShowCharacters] = useState(false);
     const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
+
+    // Animation states for each character
+    const [douxAnim, setDouxAnim] = useState<AnimationType>('run');
+    const [mortAnim, setMortAnim] = useState<AnimationType>('idle');
+    const [tardAnim, setTardAnim] = useState<AnimationType>('run');
+    const [vitaAnim, setVitaAnim] = useState<AnimationType>('run');
 
     useEffect(() => {
         // Set initial window size
@@ -30,10 +38,31 @@ export default function Home() {
             setShowCharacters(true);
         }, 2500);
 
+        // Animation switching intervals - each character switches independently
+        const douxInterval = setInterval(() => {
+            setDouxAnim(prev => prev === 'run' ? 'idle' : 'run');
+        }, Math.random() * 2000 + 4000); // 4-6 seconds
+
+        const mortInterval = setInterval(() => {
+            setMortAnim(prev => prev === 'idle' ? 'run' : 'idle');
+        }, Math.random() * 2000 + 5000); // 5-7 seconds
+
+        const tardInterval = setInterval(() => {
+            setTardAnim(prev => prev === 'run' ? 'idle' : 'run');
+        }, Math.random() * 2000 + 3000); // 3-5 seconds
+
+        const vitaInterval = setInterval(() => {
+            setVitaAnim(prev => prev === 'run' ? 'idle' : 'run');
+        }, Math.random() * 2000 + 4000); // 4-6 seconds
+
         return () => {
             clearTimeout(titleTimer);
             clearTimeout(charactersTimer);
             window.removeEventListener('resize', handleResize);
+            clearInterval(douxInterval);
+            clearInterval(mortInterval);
+            clearInterval(tardInterval);
+            clearInterval(vitaInterval);
         };
     }, []);
 
@@ -77,6 +106,7 @@ export default function Home() {
                         {/* Doux - Running + Draggable */}
                         <motion.div
                             drag
+                            dragMomentum={false}
                             dragElastic={0.1}
                             dragConstraints={{
                                 left: 0,
@@ -96,12 +126,13 @@ export default function Home() {
                             }}
                             className="absolute cursor-grab active:cursor-grabbing"
                         >
-                            <DenoSprite sprite="doux" animation="run" size={spriteSize} />
+                            <DenoSprite sprite="doux" animation={douxAnim} size={spriteSize} />
                         </motion.div>
 
                         {/* Mort - Jumping + Draggable */}
                         <motion.div
                             drag
+                            dragMomentum={false}
                             dragElastic={0.1}
                             dragConstraints={{
                                 left: 0,
@@ -129,12 +160,13 @@ export default function Home() {
                             }}
                             className="absolute cursor-grab active:cursor-grabbing"
                         >
-                            <DenoSprite sprite="mort" animation="idle" size={spriteSize} />
+                            <DenoSprite sprite="mort" animation={mortAnim} size={spriteSize} />
                         </motion.div>
 
                         {/* Tard - Circle Movement + Draggable */}
                         <motion.div
                             drag
+                            dragMomentum={false}
                             dragElastic={0.1}
                             dragConstraints={{
                                 left: 0,
@@ -172,12 +204,13 @@ export default function Home() {
                             }}
                             className="absolute cursor-grab active:cursor-grabbing"
                         >
-                            <DenoSprite sprite="tard" animation="run" size={spriteSize} />
+                            <DenoSprite sprite="tard" animation={tardAnim} size={spriteSize} />
                         </motion.div>
 
                         {/* Vita - Bouncing + Draggable */}
                         <motion.div
                             drag
+                            dragMomentum={false}
                             dragElastic={0.1}
                             dragConstraints={{
                                 left: 0,
@@ -213,7 +246,7 @@ export default function Home() {
                             }}
                             className="absolute cursor-grab active:cursor-grabbing"
                         >
-                            <DenoSprite sprite="vita" animation="run" size={spriteSize} />
+                            <DenoSprite sprite="vita" animation={vitaAnim} size={spriteSize} />
                         </motion.div>
                     </div>
                 )}
